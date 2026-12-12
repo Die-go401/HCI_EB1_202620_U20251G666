@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Pay — Billetera Digital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Overlay del menú lateral -->
+    <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+    <!-- Menú lateral desplegable izquierdo -->
+    <aside id="side-drawer" class="side-drawer" aria-label="Menú principal">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <span class="brand-dot"></span>
+          <span>Conecta Pay</span>
+        </div>
+        <button id="close-drawer-btn" class="icon-close-btn" aria-label="Cerrar menú">&times;</button>
+      </div>
+
+      <div class="drawer-user">
+        <div class="avatar avatar-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="drawer-user-name">Mi Perfil</p>
+          <p class="drawer-user-sub">Cuenta verificada</p>
+        </div>
+      </div>
+
+      <nav class="drawer-nav">
+        <button class="drawer-item active" data-screen="screen-home">
+          <span class="drawer-icon">🏠</span>
+          <span>Inicio</span>
+        </button>
+        <button class="drawer-item" data-screen="screen-reminders">
+          <span class="drawer-icon">🧾</span>
+          <span>Recordatorio de pagos</span>
+        </button>
+        <button class="drawer-item" data-screen="screen-voice">
+          <span class="drawer-icon">🎙️</span>
+          <span>Transferencia por voz</span>
+        </button>
+        <hr class="drawer-divider" />
+        <button class="drawer-item" type="button" onclick="alert('Sección de Movimientos próximamente')">
+          <span class="drawer-icon">📊</span>
+          <span>Movimientos</span>
+        </button>
+        <button class="drawer-item" type="button" onclick="alert('Sección de Configuración próximamente')">
+          <span class="drawer-icon">⚙️</span>
+          <span>Configuración</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <button id="open-drawer-btn" class="menu-circle-btn" aria-label="Abrir opciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <line x1="5" y1="7" x2="19" y2="7"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <line x1="5" y1="17" x2="19" y2="17"></line>
+        </svg>
+      </button>
+
+      <h1 class="app-title">Conecta Pay</h1>
+
+      <button class="profile-btn" aria-label="Perfil de usuario" onclick="alert('Perfil de usuario — Conecta Pay')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <!-- ==================== PANTALLA 1: PRINCIPAL ==================== -->
+      <section id="screen-home" class="screen active" aria-label="Pantalla principal">
+        <div class="balance-card">
+          <span class="balance-label">Saldo disponible</span>
+          <div class="balance-amount">S/ 1,000.00</div>
+          <div class="balance-meta">
+            <span class="balance-badge">Soles (PEN)</span>
+            <span class="balance-status">Cuenta activa</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Depósitos de clientes</h2>
+        </div>
+
+        <div class="card-list">
+          <!-- Cliente 1: Juan -->
+          <article class="record-card">
+            <div class="avatar avatar-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+            <div class="record-body">
+              <div class="record-top">
+                <h3 class="person-name">Juan</h3>
+                <span class="amount positive">S/ 15.00</span>
+              </div>
+              <div class="record-bottom">
+                <span class="reason-text">Salchipapa</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cliente 2: Camila -->
+          <article class="record-card">
+            <div class="avatar avatar-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+            <div class="record-body">
+              <div class="record-top">
+                <h3 class="person-name">Camila</h3>
+                <span class="amount positive">S/ 20.00</span>
+              </div>
+              <div class="record-bottom">
+                <span class="reason-text">Pollo a la brasa</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== PANTALLA 2: RECORDATORIO DE PAGOS ==================== -->
+      <section id="screen-reminders" class="screen" aria-label="Recordatorio de pagos">
+        <div class="section-header">
+          <h2>Recordatorio de pagos</h2>
+        </div>
+
+        <div class="card-list">
+          <!-- Juan Pérez -->
+          <article class="record-card">
+            <div class="avatar avatar-default" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+            <div class="record-body">
+              <div class="record-top">
+                <h3 class="person-name">Juan Pérez</h3>
+                <div class="amount-status-group">
+                  <span class="amount">S/ 20.00</span>
+                  <span class="status-badge paid">Pagado</span>
+                </div>
+              </div>
+              <div class="record-bottom split">
+                <span class="reason-text"><strong>Razón:</strong> Salida</span>
+                <span class="date-text">Fecha: 10/12/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Camila López -->
+          <article class="record-card">
+            <div class="avatar avatar-default" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+            <div class="record-body">
+              <div class="record-top">
+                <h3 class="person-name">Camila López</h3>
+                <div class="amount-status-group">
+                  <span class="amount">S/ 10.00</span>
+                  <span class="status-badge paid">Pagado</span>
+                </div>
+              </div>
+              <div class="record-bottom split">
+                <span class="reason-text"><strong>Razón:</strong> Salida al cine</span>
+                <span class="date-text">Fecha: 11/12/2026</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Apartado Depósitos -->
+        <div class="section-header spaced">
+          <h2>Depósitos</h2>
+        </div>
+
+        <div class="card-list">
+          <!-- Pepito Suárez -->
+          <article class="record-card">
+            <div class="avatar avatar-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+            <div class="record-body">
+              <div class="record-top">
+                <h3 class="person-name">Pepito Suárez</h3>
+                <span class="amount positive">S/ 100.00</span>
+              </div>
+              <div class="record-bottom">
+                <span class="reason-text"><strong>Razón:</strong> Maqueta</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Apartado Recomendación de hoy -->
+        <div class="section-header spaced recommendation-header">
+          <h2>Recomendación de hoy</h2>
+          <div class="robot-badge" title="Asistente Conecta Pay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <circle cx="12" cy="2" r="1"></circle>
+              <rect x="4" y="6" width="16" height="12" rx="3"></rect>
+              <circle cx="9" cy="11.5" r="1.2" fill="currentColor"></circle>
+              <circle cx="15" cy="11.5" r="1.2" fill="currentColor"></circle>
+              <path d="M9 15h6"></path>
+              <line x1="2" y1="11" x2="4" y2="11"></line>
+              <line x1="20" y1="11" x2="22" y2="11"></line>
+            </svg>
+          </div>
+        </div>
+
+        <div class="recommendation-box">
+          <p>Si quieres ahorrar para comprar tu PlayStation 5 no salgas tanto con tus amigos.</p>
+        </div>
+      </section>
+
+      <!-- ==================== PANTALLA 3: VOZ / MICRÓFONO ==================== -->
+      <section id="screen-voice" class="screen voice-screen" aria-label="Transferencia por voz">
+        <div class="voice-wrapper">
+          <button id="mic-btn" class="mic-button" aria-label="Activar micrófono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+              <path d="M5 10a7 7 0 0 0 14 0"></path>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+            </svg>
+          </button>
+
+          <p id="mic-status" class="mic-status">Toca el micrófono para hablar</p>
+
+          <p class="voice-instruction">
+            Por favor mencione si va a realizar una transferencia y mencione a qué contacto va a enviarlo.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navegación inferior -->
+    <nav class="bottom-nav" aria-label="Navegación entre pantallas">
+      <button class="nav-tab active" data-screen="screen-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-tab" data-screen="screen-reminders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="13" y2="16"></line>
+        </svg>
+        <span>Recordatorios</span>
+      </button>
+      <button class="nav-tab" data-screen="screen-voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+          <path d="M5 10a7 7 0 0 0 14 0"></path>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>Voz</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const sideDrawer = document.getElementById("side-drawer");
+    const drawerOverlay = document.getElementById("drawer-overlay");
+    const openDrawerBtn = document.getElementById("open-drawer-btn");
+    const closeDrawerBtn = document.getElementById("close-drawer-btn");
+    const screens = document.querySelectorAll(".screen");
+    const navTriggers = document.querySelectorAll("[data-screen]");
+    const micBtn = document.getElementById("mic-btn");
+    const micStatus = document.getElementById("mic-status");
+
+    function openDrawer() {
+      sideDrawer.classList.add("open");
+      drawerOverlay.classList.add("open");
+      drawerOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.remove("open");
+      drawerOverlay.classList.remove("open");
+      drawerOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    function switchScreen(screenId) {
+      screens.forEach((screen) => {
+        screen.classList.toggle("active", screen.id === screenId);
+      });
+
+      navTriggers.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.screen === screenId);
+      });
+
+      closeDrawer();
+    }
+
+    openDrawerBtn.addEventListener("click", openDrawer);
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    drawerOverlay.addEventListener("click", closeDrawer);
+
+    navTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => switchScreen(btn.dataset.screen));
+    });
+
+    micBtn.addEventListener("click", () => {
+      const listening = micBtn.classList.toggle("listening");
+      micStatus.textContent = listening
+        ? "Escuchando... habla ahora"
+        : "Toca el micrófono para hablar";
+    });
+  </script>
+</body>
+</html>
